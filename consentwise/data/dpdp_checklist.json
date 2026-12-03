@@ -1,0 +1,29 @@
+{
+  "_note": "Reference checklist. Verify 'reference' strings against the official DPDP Act 2023 / Rules and GDPR Arts. 13-14. 'not_found' means not found in THIS document, never 'the company breaks the law'.",
+  "items": [
+    {"id": "notice_data_types", "reference": "DPDP s.5 (notice)", "question": "Does the policy say what personal data is collected?", "category": "data_collection",
+     "patterns": ["\\b(name|email|phone|mobile|address|location|device|ip address|usage|contact)\\b"]},
+    {"id": "notice_purpose", "reference": "DPDP s.5 (notice)", "question": "Does the policy state the purpose for which data is processed?", "category": "data_collection",
+     "patterns": ["\\b(to|in order to|for the purpose of|for purposes of|so that)\\s+(?:\\w+\\s+){0,2}(provid|process|improv|personali|advertis|market|analy|prevent|fraud|secur|comply|deliver|fulfil|support|operat|maintain)\\w*"]},
+    {"id": "recipients_named", "reference": "GDPR Art.13(1)(e) / DPDP s.5", "question": "Does the policy identify who receives personal data (types or names), not just 'third parties'?", "category": "third_party_sharing",
+     "patterns": ["advertis(ers|ing (networks?|partners?))", "analytics (providers?|services?)", "payment (processors?|providers?|gateways?)", "cloud", "law enforcement", "government", "regulators?", "(such as|including)\\s+[A-Z]"]},
+    {"id": "cross_border", "reference": "DPDP s.16 (transfer outside India)", "question": "Does the policy mention transfer of data outside India / to other countries?", "category": "third_party_sharing",
+     "patterns": ["outside (of )?india", "cross[- ]border", "international(ly)? transfer", "other countries", "transfer(red)?[^.]{0,60}(countries|abroad|overseas)"]},
+    {"id": "retention_period", "reference": "GDPR Art.13(2)(a) / DPDP s.8", "question": "Does the policy state a retention period or a clear deletion trigger?", "category": "retention",
+     "patterns": ["\\b(\\d+|one|two|three|six|twelve|thirty|sixty|ninety)[\\s-]*(day|week|month|year)s?\\b", "(upon|after|following|until)[^.]{0,40}(account (deletion|closure|termination)|you delete)", "as long as your account (is|remains) (active|open)"]},
+    {"id": "erasure_when_purpose_served", "reference": "DPDP s.8 (erase when purpose served)", "question": "Does the policy say data is deleted or anonymised once no longer needed?", "category": "retention",
+     "patterns": ["(delete|erase|anonymi[sz]e|destroy)\\w*[^.]{0,80}(no longer|once|when|after)", "(no longer|once)[^.]{0,60}(delete|erase|anonymi[sz]e|destroy)"]},
+    {"id": "tracking_named", "reference": "GDPR Art.13 / ePrivacy practice", "question": "Does the policy name the tracking technologies used (cookies, SDKs, pixels)?", "category": "tracking_profiling",
+     "patterns": ["cookies?", "web beacons?", "pixels?", "\\bsdks?\\b", "advertising (id|identifier)", "google analytics", "firebase"]},
+    {"id": "rights_listed", "reference": "DPDP ss.11-12 (access, correction, erasure)", "question": "Does the policy list rights to access, correct and erase data?", "category": "user_rights",
+     "patterns": ["(access|correct|rectif|updat)\\w*[^.]{0,80}(delet|eras)\\w*", "(delet|eras)\\w*[^.]{0,80}(access|correct|rectif|updat)\\w*"]},
+    {"id": "rights_how", "reference": "DPDP s.5 (how to exercise rights)", "question": "Does the policy say how to exercise rights (contact, form, settings)?", "category": "user_rights",
+     "patterns": ["(contact|email|write to|submit|request form|settings|portal|dashboard)[^.]{0,80}(request|right|access|delet|correct)", "(request|right|access|delet|correct)[^.]{0,80}(contact|email|write to|submit|settings|portal|dashboard)"]},
+    {"id": "grievance", "reference": "DPDP s.13 (grievance redressal)", "question": "Does the policy give a grievance officer / DPO / complaint route?", "category": "user_rights",
+     "patterns": ["grievance", "data protection officer", "\\bdpo\\b", "complaint"]},
+    {"id": "withdraw_method", "reference": "DPDP s.6 (withdrawal as easy as giving consent)", "question": "Does the policy explain how consent can be withdrawn?", "category": "consent_management",
+     "patterns": ["withdraw\\w*[^.]{0,80}(by|through|via|contact|settings|email|unsubscribe)", "(by|through|via|contact|settings|email)[^.]{0,80}withdraw\\w*", "opt[- ]?out"]},
+    {"id": "children", "reference": "DPDP s.9 (children's data)", "question": "Does the policy address children's data?", "category": null,
+     "patterns": ["\\bchild(ren)?\\b", "\\bminors?\\b", "under (the age of )?(18|eighteen|13|thirteen)"]}
+  ]
+}
